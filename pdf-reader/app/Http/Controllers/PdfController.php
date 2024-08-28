@@ -10,25 +10,25 @@ class PdfController extends Controller
 
     public function pdf_reader(Request $request)
     {
-        $request->validate([
-            'resume' => 'required|mimes:pdf|max:2048',
-        ]);
-
-        $file = $request->file('resume');
-        $mimeType = $file->getMimeType();
-
-        if ($mimeType !== 'application/pdf') {
-            return response()->json(['error' => 'Invalid file type'], 400);
-        }
-
-        $path = $file->store('resumes');
-        $pdfPath = storage_path('app/' . $path);
-
-        if (!file_exists($pdfPath) || !is_readable($pdfPath)) {
-            return response()->json(['error' => 'File not found or not readable'], 400);
-        }
-
         try {
+            $request->validate([
+                'resume' => 'required|mimes:pdf|max:2048',
+            ]);
+
+            $file = $request->file('resume');
+            $mimeType = $file->getMimeType();
+
+            if ($mimeType !== 'application/pdf') {
+                return response()->json(['error' => 'Invalid file type'], 400);
+            }
+
+            $path = $file->store('resumes');
+            $pdfPath = storage_path('app/' . $path);
+
+            if (!file_exists($pdfPath) || !is_readable($pdfPath)) {
+                return response()->json(['error' => 'File not found or not readable'], 400);
+            }
+
             // $parser = new Parser();
             // $pdf = $parser->parseFile($pdfPath);
             // $text = $pdf->getText();
@@ -42,7 +42,7 @@ class PdfController extends Controller
 
             return response()->json([
                 'name' => $name,
-                'title' => $title,
+                // 'title' => $title,
                 'email' => $email,
                 'mobile' => $mobile,
             ]);
